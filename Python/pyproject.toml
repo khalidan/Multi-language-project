@@ -5,3 +5,13 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]                    # lets tests import data_structures... without installing the package
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib"]   # allows same-named test files in different folders
